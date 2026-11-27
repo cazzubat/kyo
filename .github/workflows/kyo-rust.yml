@@ -1,0 +1,23 @@
+name: Kyo Rust
+on:
+  push:
+    paths: ['Kyo/**', '.github/workflows/kyo-rust.yml']
+  pull_request:
+    paths: ['Kyo/**', '.github/workflows/kyo-rust.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install upstream Rust toolchain
+        run: rustup show
+      - name: Format
+        run: cargo fmt --manifest-path Kyo/Cargo.toml --check
+      - name: Check
+        run: cargo clippy --manifest-path Kyo/Cargo.toml --locked --all-targets -- -D warnings
+      - name: Unit and transport tests
+        run: cargo test --manifest-path Kyo/Cargo.toml --locked
+      - name: Check native window
+        run: cargo check --manifest-path Kyo/Cargo.toml --locked --features gui --all-targets

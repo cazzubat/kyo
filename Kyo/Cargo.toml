@@ -1,0 +1,26 @@
+[package]
+name = "kyo"
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "BSD-2-Clause"
+description = "Rust interface for the unmodified Ladybird engine"
+
+[workspace]
+
+[dependencies]
+libipc_rust = { git = "https://github.com/LadybirdBrowser/ladybird.git", rev = "830fbef69775299be78de87a2fe9dc99faed0442" }
+libc = "0.2"
+serde_json = "1"
+url = "2"
+iced = { version = "=0.14.0", optional = true, default-features = false, features = ["tiny-skia", "image", "tokio", "x11", "wayland", "linux-theme-detection"] }
+
+[features]
+gui = ["dep:iced"]
+
+[lints.clippy]
+all = "deny"
+
+[[bin]]
+name = "kyo-window"
+path = "src/bin/window.rs"
+required-features = ["gui"]
