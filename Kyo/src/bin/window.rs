@@ -13,7 +13,6 @@ use std::{
 struct Window {
     latest: Arc<Mutex<Option<Result<Frame, String>>>>,
     picture: Option<image::Handle>,
-    logo: image::Handle,
     status: String,
     controls: mpsc::Sender<Control>,
     address: String,
@@ -68,7 +67,6 @@ impl Window {
         Self {
             latest,
             picture: None,
-            logo: image::Handle::from_bytes(include_bytes!("../../assets/kyo.png").as_slice()),
             status: "Abrindo página…".into(),
             controls,
             address: String::new(),
@@ -207,7 +205,7 @@ impl Window {
     }
     fn view(&self) -> Element<'_, Message> {
         let sidebar = column![
-            row![image(self.logo.clone()).width(32).height(32), text("Kyo").size(24)].spacing(10),
+            text("Kyo").size(24),
             row![
                 button("Voltar").on_press(Message::Back),
                 button("Avançar").on_press(Message::Forward)
@@ -278,7 +276,7 @@ fn main() -> iced::Result {
         Window::update,
         Window::view,
     )
-    .title("Kyo — teste de integração")
+    .title("Kyo")
     .theme(Theme::Dark)
     .style(|_, _| iced::theme::Style {
         background_color: iced::Color::from_rgb8(22, 19, 29),
@@ -292,6 +290,10 @@ fn main() -> iced::Result {
     })
     .window(iced::window::Settings {
         size: iced::Size::new(1100., 800.),
+        platform_specific: iced::window::settings::PlatformSpecific {
+            application_id: "io.github.cazzubat.kyo".into(),
+            ..Default::default()
+        },
         icon: iced::window::icon::from_file_data(include_bytes!("../../assets/kyo.png"), None).ok(),
         ..Default::default()
     })
